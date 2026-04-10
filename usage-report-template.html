@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>beadedcloud Usage Report - April 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 13px;
+    color: #1a1a2e;
+    background: #fff;
+    line-height: 1.5;
+  }
+
+  /* Cover page */
+  .cover {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 80px;
+    background: linear-gradient(135deg, #0f3460 0%, #16213e 60%, #1a1a2e 100%);
+    color: white;
+    page-break-after: always;
+  }
+  .cover-logo {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #4fc3f7;
+    margin-bottom: 60px;
+  }
+  .cover h1 {
+    font-size: 48px;
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    max-width: 600px;
+  }
+  .cover h1 strong { font-weight: 700; color: #4fc3f7; }
+  .cover-sub {
+    font-size: 18px;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 60px;
+  }
+  .cover-meta {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 24px;
+    width: 100%;
+  }
+  .cover-meta span { margin-right: 40px; }
+
+  @page { margin: 40px 56px; size: A4; }
+
+  /* Page layout */
+  .page {
+    padding: 32px 0;
+    page-break-before: always;
+  }
+  .page:first-of-type { page-break-before: auto; }
+
+  /* Section header */
+  .section-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 3px;
+    margin-bottom: 12px;
+  }
+  .badge-blue { background: #e3f2fd; color: #1565c0; }
+  .badge-green { background: #e8f5e9; color: #2e7d32; }
+  .badge-orange { background: #fff3e0; color: #e65100; }
+  .badge-red { background: #ffebee; color: #c62828; }
+  .badge-purple { background: #f3e5f5; color: #6a1b9a; }
+
+  .page-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f3460;
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+  .page-subtitle {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #f0f0f0;
+  }
+
+  /* Stat cards */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .stat-grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .stat-card {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 20px;
+    border-left: 4px solid #4fc3f7;
+  }
+  .stat-card.green { border-left-color: #66bb6a; }
+  .stat-card.orange { border-left-color: #ffa726; }
+  .stat-card.red { border-left-color: #ef5350; }
+  .stat-card.purple { border-left-color: #ab47bc; }
+  .stat-num {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0f3460;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .stat-sub {
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 4px;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 28px;
+    font-size: 12.5px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  thead th {
+    background: #0f3460;
+    color: white;
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  thead th:first-child { border-radius: 6px 0 0 0; }
+  thead th:last-child { border-radius: 0 6px 0 0; }
+  tbody tr:nth-child(even) { background: #f8f9fa; }
+  tbody td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #333;
+  }
+  tbody tr:hover { background: #e8f4fd; }
+  .num { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 600;
+  }
+  .pill-blue { background: #e3f2fd; color: #1565c0; }
+  .pill-green { background: #e8f5e9; color: #2e7d32; }
+  .pill-orange { background: #fff3e0; color: #e65100; }
+  .pill-red { background: #ffebee; color: #c62828; }
+  .pill-gray { background: #f5f5f5; color: #555; }
+
+  /* Bar chart */
+  .bar-chart {
+    margin-bottom: 28px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 12px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .bar-label {
+    width: 160px;
+    font-size: 12px;
+    color: #444;
+    flex-shrink: 0;
+    text-align: right;
+  }
+  .bar-label.wide { width: 200px; }
+  .bar-track {
+    flex: 1;
+    height: 22px;
+    background: #f0f0f0;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: white;
+    min-width: 30px;
+    transition: width 0.3s;
+  }
+  .bar-blue { background: #1976d2; }
+  .bar-green { background: #388e3c; }
+  .bar-orange { background: #f57c00; }
+  .bar-red { background: #d32f2f; }
+  .bar-purple { background: #7b1fa2; }
+  .bar-teal { background: #0097a7; }
+  .bar-indigo { background: #303f9f; }
+  .bar-val {
+    font-size: 12px;
+    font-weight: 700;
+    color: #333;
+    width: 55px;
+    text-align: right;
+  }
+
+  /* Alert box */
+  .alert {
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .alert-red { background: #fff5f5; border: 1px solid #ffcdd2; }
+  .alert-yellow { background: #fffde7; border: 1px solid #fff176; }
+  .alert-blue { background: #e3f2fd; border: 1px solid #bbdefb; }
+  .alert-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .alert-title { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+  .alert-red .alert-title { color: #c62828; }
+  .alert-yellow .alert-title { color: #f57f17; }
+  .alert-blue .alert-title { color: #1565c0; }
+  .alert-body { font-size: 12px; color: #555; line-height: 1.5; }
+
+  /* Two-column */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 28px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Section divider */
+  h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f3460;
+    margin-bottom: 14px;
+    margin-top: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e8e8e8;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 10px;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p { color: #555; line-height: 1.6; margin-bottom: 12px; font-size: 12.5px; }
+
+  /* Flow diagram */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .flow-step {
+    background: #e3f2fd;
+    border: 1px solid #bbdefb;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #1565c0;
+  }
+  .flow-arrow {
+    color: #999;
+    font-size: 16px;
+    padding: 0 6px;
+  }
+  .flow-step.highlight {
+    background: #0f3460;
+    border-color: #0f3460;
+    color: white;
+  }
+
+  /* Insight callout */
+  .insight {
+    background: linear-gradient(135deg, #0f3460, #16213e);
+    color: white;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .insight-title { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #4fc3f7; margin-bottom: 8px; }
+  .insight-body { font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.85); }
+
+  /* Footer */
+  .footer {
+    position: fixed;
+    bottom: 24px;
+    left: 56px;
+    right: 56px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #bbb;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+  }
+
+  /* Retention grid */
+  .retention-grid { overflow-x: auto; margin-bottom: 28px; }
+  .ret-table { font-size: 11px; }
+  .ret-table th { font-size: 10px; padding: 6px 10px; }
+  .ret-table td { padding: 6px 10px; text-align: center; }
+  .ret-high { background: #1b5e20; color: white; border-radius: 3px; }
+  .ret-med { background: #388e3c; color: white; border-radius: 3px; }
+  .ret-low { background: #a5d6a7; color: #1b5e20; border-radius: 3px; }
+  .ret-vlow { background: #f1f8e9; color: #555; border-radius: 3px; }
+
+  @media print {
+    body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .cover { height: 100vh; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover">
+  <div class="cover-logo">beadedcloud &bull; Analytics</div>
+  <h1><strong>Usage Report</strong><br>How People Use beadedcloud</h1>
+  <div class="cover-sub">Behavioral analysis across all user segments<br>Last 30 days &bull; March 8 &ndash; April 7, 2026</div>
+  <div class="cover-meta">
+    <span>Data Source: PostHog</span>
+    <span>Prepared: April 7, 2026</span>
+    <span>Confidential &mdash; Internal Use</span>
+  </div>
+</div>
+
+<!-- PAGE 1: EXECUTIVE SUMMARY -->
+<div class="page">
+  <div class="section-badge badge-blue">Overview</div>
+  <div class="page-title">Executive Summary</div>
+  <div class="page-subtitle">30-day snapshot across all user populations, March 8 &ndash; April 7, 2026</div>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-num">787</div>
+      <div class="stat-label">Total Users</div>
+      <div class="stat-sub">Web + API, 30 days</div>
+    </div>
+    <div class="stat-card green">
+      <div class="stat-num">2,733</div>
+      <div class="stat-label">CSV Downloads</div>
+      <div class="stat-sub">99% via API</div>
+    </div>
+    <div class="stat-card orange">
+      <div class="stat-num">~8,300</div>
+      <div class="stat-label">Page Views</div>
+      <div class="stat-sub">Authenticated users</div>
+    </div>
+    <div class="stat-card red">
+      <div class="stat-num">184+</div>
+      <div class="stat-label">Rage Clicks / Week</div>
+      <div class="stat-sub">UX friction signal</div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <div class="insight-title">Key Finding</div>
+    <div class="insight-body">
+      beadedcloud has two largely separate user populations: <strong>a small set of web users</strong> (researchers, engineers, and internal staff) who browse projects and sites, and <strong>API clients</strong> who do automated bulk data pulls &mdash; accounting for the overwhelming majority of all recorded events. The core value being delivered is <em>environmental sensor data access</em>, not interactive dashboards.
+    </div>
+  </div>
+
+  <h2>User Population Breakdown</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Segment</th>
+        <th>Who</th>
+        <th>Primary Behavior</th>
+        <th class="num">30-Day Logins</th>
+        <th class="num">API Downloads</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="pill pill-blue">beadedstream Team</span></td>
+        <td>Internal staff &amp; developers</td>
+        <td>Testing, project management, support</td>
+        <td class="num">178</td>
+        <td class="num">125</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-green">Customers &mdash; Web</span></td>
+        <td>Santos, Arctic Village, Boreal, USGS, others</td>
+        <td>Browse sites, view environmental data</td>
+        <td class="num">~74</td>
+        <td class="num">0</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-orange">Customers &mdash; API</span></td>
+        <td>SRK Consulting, Geocomp Corporation</td>
+        <td>Automated bulk site_readings exports</td>
+        <td class="num">N/A</td>
+        <td class="num">2,564</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-gray">Unauthenticated</span></td>
+        <td>Public visitors, shared links</td>
+        <td>View public site pages</td>
+        <td class="num">&mdash;</td>
+        <td class="num">&mdash;</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Top Actions by Volume (30 days)</h2>
+  <div class="bar-chart">
+    <div class="bar-row">
+      <div class="bar-label">CSV Download (API)</div>
+      <div class="bar-track"><div class="bar-fill bar-blue" style="width:100%">2,733</div></div>
+      <div class="bar-val">2,733</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Page View</div>
+      <div class="bar-track"><div class="bar-fill bar-teal" style="width:30%">~8,300</div></div>
+      <div class="bar-val">~8,300</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Site Viewed</div>
+      <div class="bar-track"><div class="bar-fill bar-green" style="width:13%">347</div></div>
+      <div class="bar-val">347</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Search Performed</div>
+      <div class="bar-track"><div class="bar-fill bar-indigo" style="width:12%">317</div></div>
+      <div class="bar-val">317</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Login</div>
+      <div class="bar-track"><div class="bar-fill bar-purple" style="width:9%">252</div></div>
+      <div class="bar-val">252</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Rage Click</div>
+      <div class="bar-track"><div class="bar-fill bar-red" style="width:7%">~580</div></div>
+      <div class="bar-val">~580</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Cable Saved</div>
+      <div class="bar-track"><div class="bar-fill bar-orange" style="width:1%">25</div></div>
+      <div class="bar-val">25</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Report Downloaded</div>
+      <div class="bar-track"><div class="bar-fill bar-red" style="width:0.2%">&nbsp;</div></div>
+      <div class="bar-val">3</div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2: BEADEDSTREAM INTERNAL -->
+<div class="page">
+  <div class="section-badge badge-blue">Section A</div>
+  <div class="page-title">beadedstream Internal Usage</div>
+  <div class="page-subtitle">Staff and internal tool activity &mdash; @beadedstream.com and @beaded.cloud accounts</div>
+
+  <div class="stat-grid stat-grid-3">
+    <div class="stat-card">
+      <div class="stat-num">11</div>
+      <div class="stat-label">Active Internal Users</div>
+      <div class="stat-sub">Past 30 days</div>
+    </div>
+    <div class="stat-card green">
+      <div class="stat-num">178</div>
+      <div class="stat-label">Total Logins</div>
+      <div class="stat-sub">16 avg. per user</div>
+    </div>
+    <div class="stat-card orange">
+      <div class="stat-num">125</div>
+      <div class="stat-label">API Downloads</div>
+      <div class="stat-sub">Internal data pipeline</div>
+    </div>
+  </div>
+
+  <h2>Internal Login Activity</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>User</th>
+        <th>Role / Team</th>
+        <th class="num">Logins (30d)</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>kyler.nelson@beadedstream.com</td><td>Engineering</td><td class="num">71</td><td>Highest internal session count</td></tr>
+      <tr><td>jason.warta@beadedstream.com</td><td>Engineering</td><td class="num">22</td><td>&mdash;</td></tr>
+      <tr><td>justin.neff@beadedstream.com</td><td>Engineering</td><td class="num">15</td><td>&mdash;</td></tr>
+      <tr><td>alex.santos@beadedstream.com</td><td>Engineering</td><td class="num">14</td><td>&mdash;</td></tr>
+      <tr><td>erik.williams@beadedstream.com</td><td>Engineering</td><td class="num">9</td><td>&mdash;</td></tr>
+      <tr><td>lisa.nkonge@beadedstream.com</td><td>Operations</td><td class="num">9</td><td>Also runs data exports (44 API downloads)</td></tr>
+      <tr><td>will.lamb@beadedstream.com</td><td>&mdash;</td><td class="num">8</td><td>&mdash;</td></tr>
+      <tr><td>ziona.rose@beadedstream.com</td><td>&mdash;</td><td class="num">6</td><td>&mdash;</td></tr>
+      <tr><td>patrick.sirois@beadedstream.com</td><td>&mdash;</td><td class="num">6</td><td>&mdash;</td></tr>
+      <tr><td>joao.fernandes@beadedstream.com</td><td>&mdash;</td><td class="num">5</td><td>&mdash;</td></tr>
+      <tr><td>luke@beaded.cloud</td><td>&mdash;</td><td class="num">4</td><td>&mdash;</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Internal Feature Usage</h2>
+  <p>Internal users span most of the platform. The primary use cases are project and site management, testing cable configuration, and data quality checks via search.</p>
+
+  <div class="two-col">
+    <div>
+      <h3>Most-visited internal pages</h3>
+      <table>
+        <thead><tr><th>Page</th><th class="num">Views</th></tr></thead>
+        <tbody>
+          <tr><td>/projects</td><td class="num">551</td></tr>
+          <tr><td>/search</td><td class="num">545</td></tr>
+          <tr><td>/cables</td><td class="num">146</td></tr>
+          <tr><td>/loggers</td><td class="num">144</td></tr>
+          <tr><td>/sites</td><td class="num">297</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3>Internal API pipeline</h3>
+      <table>
+        <thead><tr><th>Account</th><th class="num">Downloads</th></tr></thead>
+        <tbody>
+          <tr><td>prod+sdm@beadedstream.com</td><td class="num">80</td></tr>
+          <tr><td>lisa.nkonge@beadedstream.com</td><td class="num">44</td></tr>
+          <tr><td>erik.williams@beadedstream.com</td><td class="num">1</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="alert alert-blue">
+    <div class="alert-icon">&#9432;</div>
+    <div>
+      <div class="alert-title">Note on internal data quality</div>
+      <div class="alert-body">Internal logins inflate some usage metrics. The 545 views on <code>/search</code> come almost entirely from 13 users &mdash; mostly internal staff doing project lookups. Consider setting up a test account filter in PostHog to cleanly separate internal vs. customer metrics going forward.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 3: CUSTOMER USAGE -->
+<div class="page">
+  <div class="section-badge badge-green">Section B</div>
+  <div class="page-title">Customer Usage</div>
+  <div class="page-subtitle">External users &mdash; paying clients, government, research institutions</div>
+
+  <div class="stat-grid">
+    <div class="stat-card green">
+      <div class="stat-num">9+</div>
+      <div class="stat-label">Active Customer Orgs</div>
+      <div class="stat-sub">Past 30 days</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">~74</div>
+      <div class="stat-label">Customer Logins</div>
+      <div class="stat-sub">Web users only</div>
+    </div>
+    <div class="stat-card orange">
+      <div class="stat-num">2,564</div>
+      <div class="stat-label">Customer API Downloads</div>
+      <div class="stat-sub">SRK + Geocomp</div>
+    </div>
+    <div class="stat-card red">
+      <div class="stat-num">75</div>
+      <div class="stat-label">Public Site Views</div>
+      <div class="stat-sub">/public/sites/4464</div>
+    </div>
+  </div>
+
+  <h2>API Customers &mdash; Automated Data Pipeline</h2>
+  <p>Two customers account for virtually all API traffic, running automated scripts to pull <strong>site_readings</strong> on a recurring basis.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Organization</th>
+        <th>User</th>
+        <th>Org in System</th>
+        <th class="num">Downloads (30d)</th>
+        <th>Resource Type</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>SRK Consulting</strong></td>
+        <td>wmedernach@srk.com</td>
+        <td><span class="pill pill-red">Not assigned</span></td>
+        <td class="num">1,340</td>
+        <td>site_readings</td>
+      </tr>
+      <tr>
+        <td><strong>Geocomp Corporation</strong></td>
+        <td>rob.nyren@geocomp.com</td>
+        <td><span class="pill pill-green">Geocomp Corporation</span></td>
+        <td class="num">1,222</td>
+        <td>site_readings</td>
+      </tr>
+      <tr>
+        <td><strong>BSNC</strong></td>
+        <td>tmurrel@bsnc.net</td>
+        <td><span class="pill pill-red">Not assigned</span></td>
+        <td class="num">49</td>
+        <td>site_readings</td>
+      </tr>
+      <tr>
+        <td><strong>Arctic Village Gov.</strong></td>
+        <td>jeffrey.organek@arcticvillage.gov</td>
+        <td><span class="pill pill-red">Not assigned</span></td>
+        <td class="num">19</td>
+        <td>site_readings</td>
+      </tr>
+      <tr>
+        <td><strong>Others</strong></td>
+        <td>Santos, Boreal, USGS, SLR, NTPC</td>
+        <td>&mdash;</td>
+        <td class="num">10</td>
+        <td>site_readings</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="alert alert-red">
+    <div class="alert-icon">&#9888;</div>
+    <div>
+      <div class="alert-title">Security Gap: Unlinked API Users</div>
+      <div class="alert-body">
+        SRK Consulting (1,340 downloads), BSNC (49), and Arctic Village (19) have active API keys but their accounts are not linked to any organization in the system &mdash; they show up as "anonymous" in org-level reporting. <strong>This is a data governance and billing risk</strong>: we cannot accurately attribute usage, enforce org-level rate limits, or audit access. All API users should be required to have an org assignment before their key is issued.
+      </div>
+    </div>
+  </div>
+
+  <h2>Web Customers &mdash; Interactive Users</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Organization</th>
+        <th>User</th>
+        <th class="num">Logins</th>
+        <th>Primary Activity</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Heavy Water Anglers</td><td>tom@heavywateranglers.com</td><td class="num">9</td><td>Site browsing</td></tr>
+      <tr><td>Santos</td><td>ben.anglen@santos.com</td><td class="num">5</td><td>Project &amp; site review</td></tr>
+      <tr><td>Santos</td><td>david.stamp@santos.com</td><td class="num">3</td><td>Project &amp; site review</td></tr>
+      <tr><td>Arctic Village Gov.</td><td>jeffrey.organek@arcticvillage.gov</td><td class="num">4</td><td>Data review + API exports</td></tr>
+      <tr><td>Boreal Environmental</td><td>amcclue@boreal-services.com</td><td class="num">3</td><td>Site data review</td></tr>
+      <tr><td>State of Maryland</td><td>william.cavey@maryland.gov</td><td class="num">3</td><td>Site browsing</td></tr>
+      <tr><td>USGS</td><td>furban@usgs.gov</td><td class="num">3</td><td>Data review</td></tr>
+      <tr><td>SRK Consulting</td><td>atimchenko@srk.com</td><td class="num">3</td><td>Site browsing</td></tr>
+      <tr><td>Manistee City, MI</td><td>jmikula@manisteemi.gov</td><td class="num">3</td><td>Site browsing</td></tr>
+    </tbody>
+  </table>
+
+  <div class="insight">
+    <div class="insight-title">Customer Insight</div>
+    <div class="insight-body">
+      Customer web engagement is low-frequency but consistent &mdash; users log in a few times per month to check on specific sites or projects. The most engaged web customer is Santos (a major energy company), which has multiple users actively reviewing project data. The most commercially significant customer by volume is <strong>SRK Consulting</strong>, running over 1,300 automated data pulls per month &mdash; despite not being formally assigned to an org.
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 4: FEATURE USAGE -->
+<div class="page">
+  <div class="section-badge badge-purple">Section C</div>
+  <div class="page-title">Feature Usage &amp; Navigation</div>
+  <div class="page-subtitle">What users do, where they go, and how they move through the product</div>
+
+  <h2>Most Visited Pages (All Users, 30 days)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Page</th>
+        <th>Feature Area</th>
+        <th class="num">Total Views</th>
+        <th class="num">Unique Users</th>
+        <th>Insight</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>/login?redirect=/sites/</td><td>Auth</td><td class="num">594</td><td class="num">261</td><td>Deep links drive most entries</td></tr>
+      <tr><td>/projects</td><td>Projects</td><td class="num">551</td><td class="num">40</td><td>Core list view</td></tr>
+      <tr><td>/search</td><td>Search</td><td class="num">545</td><td class="num">13</td><td>42 views/user &mdash; power feature</td></tr>
+      <tr><td>/projects/11198</td><td>Project Detail</td><td class="num">537</td><td class="num">9</td><td>Single project, heavy repeat use</td></tr>
+      <tr><td>/login?redirect=/</td><td>Auth</td><td class="num">455</td><td class="num">80</td><td>&mdash;</td></tr>
+      <tr><td>/login</td><td>Auth</td><td class="num">424</td><td class="num">66</td><td>&mdash;</td></tr>
+      <tr><td>/projects/11092</td><td>Project Detail</td><td class="num">413</td><td class="num">5</td><td>5 users, 83 views each on average</td></tr>
+      <tr><td>/projects/10157</td><td>Project Detail</td><td class="num">376</td><td class="num">5</td><td>&mdash;</td></tr>
+      <tr><td>/sites</td><td>Sites List</td><td class="num">297</td><td class="num">17</td><td>&mdash;</td></tr>
+      <tr><td>/orgs/9</td><td>Org Detail</td><td class="num">287</td><td class="num">2</td><td>2 users, 143 views each &mdash; very concentrated</td></tr>
+      <tr><td>/public/sites/4464</td><td>Public Site</td><td class="num">155</td><td class="num">75</td><td>Most-shared public link</td></tr>
+      <tr><td>/cables</td><td>Cables</td><td class="num">146</td><td class="num">7</td><td>Internal mostly</td></tr>
+      <tr><td>/loggers</td><td>Loggers</td><td class="num">144</td><td class="num">16</td><td>&mdash;</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Primary Navigation Flows</h2>
+
+  <h3>Flow 1 &mdash; Standard Login (most common)</h3>
+  <div class="flow">
+    <div class="flow-step">Login</div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="flow-step highlight">Dashboard (/)</div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="flow-step">Projects List</div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="flow-step">Project Detail</div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="flow-step">Site Detail</div>
+  </div>
+
+  <h3>Flow 2 &mdash; Deep Link Entry (highest volume by unique users)</h3>
+  <div class="flow">
+    <div class="flow-step">External Link</div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="flow-step highlight">Login + Redirect</div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="flow-step">Target Page Directly</div>
+  </div>
+
+  <h3>Flow 3 &mdash; Power User Search</h3>
+  <div class="flow">
+    <div class="flow-step">Login</div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="flow-step">Search (/search)</div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="flow-step highlight">Search Results (e.g. "seawater")</div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="flow-step">Project Detail</div>
+  </div>
+
+  <h3>Flow 4 &mdash; API Data Pipeline (dominant by event count)</h3>
+  <div class="flow">
+    <div class="flow-step">API Client</div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="flow-step highlight">csv_downloaded (site_readings)</div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="flow-step">Repeat daily / hourly</div>
+  </div>
+
+  <h2>Top Search Queries</h2>
+  <div class="two-col">
+    <div>
+      <table>
+        <thead><tr><th>Search Query</th><th class="num">Count</th></tr></thead>
+        <tbody>
+          <tr><td>santos</td><td class="num">13</td></tr>
+          <tr><td>"5838" (site or cable ID)</td><td class="num">10</td></tr>
+          <tr><td>"5837" (site or cable ID)</td><td class="num">9</td></tr>
+          <tr><td>wiv</td><td class="num">9</td></tr>
+          <tr><td>seawater</td><td class="num">8</td></tr>
+          <tr><td>"5683" (site or cable ID)</td><td class="num">7</td></tr>
+          <tr><td>"5833" (site or cable ID)</td><td class="num">7</td></tr>
+          <tr><td>astrid</td><td class="num">6</td></tr>
+          <tr><td>ice design</td><td class="num">5</td></tr>
+          <tr><td>booth river</td><td class="num">5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="alert alert-yellow">
+        <div class="alert-icon">&#9888;</div>
+        <div>
+          <div class="alert-title">Tracking Gap: Search Terms</div>
+          <div class="alert-body">The <code>search_performed</code> event fires correctly, but the <code>query</code> property is null for 317 of 317 events &mdash; search terms are only recoverable from the URL. Fix the event payload to capture the query string directly so we can analyze this without URL parsing.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 5: DEMOGRAPHICS -->
+<div class="page">
+  <div class="section-badge badge-orange">Section D</div>
+  <div class="page-title">User Demographics</div>
+  <div class="page-subtitle">Geographic, device, and browser breakdown &mdash; web users, last 30 days</div>
+
+  <div class="two-col">
+    <div>
+      <h2>Countries</h2>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <div class="bar-label">United States</div>
+          <div class="bar-track"><div class="bar-fill bar-blue" style="width:100%">597</div></div>
+          <div class="bar-val">597</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Canada</div>
+          <div class="bar-track"><div class="bar-fill bar-blue" style="width:21%">126</div></div>
+          <div class="bar-val">126</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Netherlands</div>
+          <div class="bar-track"><div class="bar-fill bar-teal" style="width:3%">18</div></div>
+          <div class="bar-val">18</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Ireland</div>
+          <div class="bar-track"><div class="bar-fill bar-teal" style="width:2.5%">15</div></div>
+          <div class="bar-val">15</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">France</div>
+          <div class="bar-track"><div class="bar-fill bar-teal" style="width:1%">5</div></div>
+          <div class="bar-val">5</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Australia</div>
+          <div class="bar-track"><div class="bar-fill bar-teal" style="width:1%">5</div></div>
+          <div class="bar-val">5</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">India / China</div>
+          <div class="bar-track"><div class="bar-fill bar-teal" style="width:0.5%">2</div></div>
+          <div class="bar-val">2 ea.</div>
+        </div>
+      </div>
+
+      <h2>US States</h2>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <div class="bar-label">Alaska</div>
+          <div class="bar-track"><div class="bar-fill bar-indigo" style="width:100%">228</div></div>
+          <div class="bar-val">228</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Washington</div>
+          <div class="bar-track"><div class="bar-fill bar-indigo" style="width:52%">119</div></div>
+          <div class="bar-val">119</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Virginia</div>
+          <div class="bar-track"><div class="bar-fill bar-indigo" style="width:23%">52</div></div>
+          <div class="bar-val">52</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">California</div>
+          <div class="bar-track"><div class="bar-fill bar-indigo" style="width:18%">41</div></div>
+          <div class="bar-val">41</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Texas</div>
+          <div class="bar-track"><div class="bar-fill bar-indigo" style="width:15%">34</div></div>
+          <div class="bar-val">34</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Iowa</div>
+          <div class="bar-track"><div class="bar-fill bar-indigo" style="width:14%">33</div></div>
+          <div class="bar-val">33</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">New York</div>
+          <div class="bar-track"><div class="bar-fill bar-indigo" style="width:11%">25</div></div>
+          <div class="bar-val">25</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Arizona</div>
+          <div class="bar-track"><div class="bar-fill bar-indigo" style="width:11%">25</div></div>
+          <div class="bar-val">25</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Maryland</div>
+          <div class="bar-track"><div class="bar-fill bar-indigo" style="width:4%">9</div></div>
+          <div class="bar-val">9</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h2>Device Type</h2>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <div class="bar-label">Desktop</div>
+          <div class="bar-track"><div class="bar-fill bar-blue" style="width:100%">700</div></div>
+          <div class="bar-val">700</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Mobile</div>
+          <div class="bar-track"><div class="bar-fill bar-orange" style="width:12%">84</div></div>
+          <div class="bar-val">84</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Tablet</div>
+          <div class="bar-track"><div class="bar-fill bar-teal" style="width:0.5%">3</div></div>
+          <div class="bar-val">3</div>
+        </div>
+      </div>
+
+      <h2>Operating System</h2>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <div class="bar-label">Windows</div>
+          <div class="bar-track"><div class="bar-fill bar-blue" style="width:100%">503</div></div>
+          <div class="bar-val">503</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Mac OS X</div>
+          <div class="bar-track"><div class="bar-fill bar-teal" style="width:37%">186</div></div>
+          <div class="bar-val">186</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">iOS</div>
+          <div class="bar-track"><div class="bar-fill bar-orange" style="width:16%">79</div></div>
+          <div class="bar-val">79</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Linux</div>
+          <div class="bar-track"><div class="bar-fill bar-purple" style="width:3%">16</div></div>
+          <div class="bar-val">16</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Android</div>
+          <div class="bar-track"><div class="bar-fill bar-green" style="width:2%">8</div></div>
+          <div class="bar-val">8</div>
+        </div>
+      </div>
+
+      <h2>Browser</h2>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <div class="bar-label">Chrome</div>
+          <div class="bar-track"><div class="bar-fill bar-blue" style="width:100%">594</div></div>
+          <div class="bar-val">594</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Microsoft Edge</div>
+          <div class="bar-track"><div class="bar-fill bar-indigo" style="width:14%">83</div></div>
+          <div class="bar-val">83</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Mobile Safari</div>
+          <div class="bar-track"><div class="bar-fill bar-orange" style="width:12%">69</div></div>
+          <div class="bar-val">69</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Firefox</div>
+          <div class="bar-track"><div class="bar-fill bar-red" style="width:4%">21</div></div>
+          <div class="bar-val">21</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Safari</div>
+          <div class="bar-track"><div class="bar-fill bar-teal" style="width:3%">15</div></div>
+          <div class="bar-val">15</div>
+        </div>
+      </div>
+
+      <div class="alert alert-blue">
+        <div class="alert-icon">&#9432;</div>
+        <div>
+          <div class="alert-title">Alaska is the #1 state by a wide margin</div>
+          <div class="alert-body">38% of all US web traffic originates from Alaska &mdash; consistent with the permafrost / environmental monitoring focus. Washington (#2) likely reflects HQ and Seattle-area customers. The Netherlands and Ireland traffic may indicate Geocomp or Santos offices.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 6: RETENTION & SIGNALS -->
+<div class="page">
+  <div class="section-badge badge-red">Section E</div>
+  <div class="page-title">Retention &amp; UX Signals</div>
+  <div class="page-subtitle">How often users return and where friction exists</div>
+
+  <h2>Weekly Retention (page views, last 8 weeks)</h2>
+  <p>Each row is a cohort of users who first visited that week. Columns show what % returned in subsequent weeks.</p>
+
+  <table class="ret-table">
+    <thead>
+      <tr>
+        <th>Cohort Week</th>
+        <th>Users</th>
+        <th>Wk 1</th>
+        <th>Wk 2</th>
+        <th>Wk 3</th>
+        <th>Wk 4</th>
+        <th>Wk 5</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Feb 22</td>
+        <td>102</td>
+        <td><span class="pill pill-green">24%</span></td>
+        <td><span class="pill pill-green">20%</span></td>
+        <td><span class="pill pill-green">21%</span></td>
+        <td><span class="pill pill-green">20%</span></td>
+        <td><span class="pill pill-green">20%</span></td>
+        <td>Stable, loyal cohort</td>
+      </tr>
+      <tr>
+        <td>Mar 1</td>
+        <td>159</td>
+        <td><span class="pill pill-green">14%</span></td>
+        <td><span class="pill pill-green">14%</span></td>
+        <td><span class="pill pill-green">14%</span></td>
+        <td><span class="pill pill-green">15%</span></td>
+        <td>&mdash;</td>
+        <td>Consistent ~14% retention</td>
+      </tr>
+      <tr>
+        <td>Mar 8</td>
+        <td><strong>373</strong></td>
+        <td><span class="pill pill-red">6%</span></td>
+        <td><span class="pill pill-red">6%</span></td>
+        <td><span class="pill pill-red">6%</span></td>
+        <td>&mdash;</td>
+        <td>&mdash;</td>
+        <td><strong>Traffic spike, very low retention</strong></td>
+      </tr>
+      <tr>
+        <td>Mar 15</td>
+        <td>143</td>
+        <td><span class="pill pill-green">15%</span></td>
+        <td><span class="pill pill-green">15%</span></td>
+        <td>&mdash;</td>
+        <td>&mdash;</td>
+        <td>&mdash;</td>
+        <td>Back to baseline</td>
+      </tr>
+      <tr>
+        <td>Mar 22</td>
+        <td>245</td>
+        <td><span class="pill pill-green">15%</span></td>
+        <td>&mdash;</td>
+        <td>&mdash;</td>
+        <td>&mdash;</td>
+        <td>&mdash;</td>
+        <td>Recent, still tracking</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="alert alert-yellow">
+    <div class="alert-icon">&#9888;</div>
+    <div>
+      <div class="alert-title">Investigate: March 8 Traffic Spike</div>
+      <div class="alert-body">373 users arrived the week of March 8 &mdash; more than double any other week &mdash; but only 6% returned the following week (vs ~20% for healthy cohorts). This suggests a one-time external event (email blast, shared link, social post, or a bot) drove non-sticky visitors. Identify the source and determine if this represents a product-market fit miss or a targeting problem.</div>
+    </div>
+  </div>
+
+  <h2>Features by Engagement Level</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th>30-Day Events</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>CSV Export (API)</td>
+        <td>2,733</td>
+        <td><span class="pill pill-green">Dominant</span></td>
+        <td>Require org assignment for all API keys</td>
+      </tr>
+      <tr>
+        <td>Project / Site Browsing</td>
+        <td>~8,300 PVs</td>
+        <td><span class="pill pill-green">Core</span></td>
+        <td>Primary use case; invest in data quality</td>
+      </tr>
+      <tr>
+        <td>Search</td>
+        <td>317</td>
+        <td><span class="pill pill-blue">Power feature</span></td>
+        <td>Fix event payload (query prop is null)</td>
+      </tr>
+      <tr>
+        <td>Cable Management</td>
+        <td>25 saves, 3 creates</td>
+        <td><span class="pill pill-orange">Low</span></td>
+        <td>Investigate discoverability</td>
+      </tr>
+      <tr>
+        <td>Report Download</td>
+        <td>3</td>
+        <td><span class="pill pill-red">Near-dead</span></td>
+        <td>Determine if replacing CSV export or deprioritize</td>
+      </tr>
+      <tr>
+        <td>Logger Commands</td>
+        <td>2</td>
+        <td><span class="pill pill-red">Near-dead</span></td>
+        <td>Feature not reaching users; assess viability</td>
+      </tr>
+      <tr>
+        <td>Landing Page Wizard</td>
+        <td>1 completion (ever)</td>
+        <td><span class="pill pill-red">Unused</span></td>
+        <td>Reconsider acquisition flow</td>
+      </tr>
+      <tr>
+        <td>Rage Clicks</td>
+        <td>~580 / month</td>
+        <td><span class="pill pill-red">UX friction</span></td>
+        <td>Run rage click session recordings to identify hotspots</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="insight">
+    <div class="insight-title">Bottom Line</div>
+    <div class="insight-body">
+      Steady cohort retention of ~15-20% week-over-week indicates a genuine, habitual user base &mdash; people who keep coming back. The product is working for its core audience. The opportunity is (1) converting the API-heavy customers into higher-touch relationships, (2) fixing the org assignment gap before it becomes a billing or security incident, and (3) investigating the rage click sources to remove friction for the users who are already engaged.
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
